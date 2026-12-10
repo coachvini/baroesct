@@ -207,8 +207,26 @@
       .g-summary .g-count { margin: 6px 0 0; color: var(--muted); font-weight: 600; }
       .g-summary .g-cta { margin-left: auto; }
       @media (max-width: 640px) { .g-summary .g-cta { margin-left: 0; } .g-summary .g-cta .btn { width: 100%; } }
-      .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-      @media (max-width: 760px) { .rev-grid { grid-template-columns: 1fr; } }
+      .rev-viewport { overflow: hidden; }
+      .rev-track { display: flex; gap: 20px; transition: transform .55s ease; }
+      @media (prefers-reduced-motion: reduce) { .rev-track { transition: none; } }
+      .rev-slide { flex: 0 0 100%; min-width: 0; }
+      @media (min-width: 761px) { .rev-slide { flex-basis: calc(50% - 10px); } }
+      .rev-slide .rev-card { height: 100%; }
+      .rev-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
+      .rev-arrow {
+        width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+        border: 1px solid var(--line); background: var(--surface); color: var(--text);
+        cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .rev-arrow:hover { border-color: var(--yellow); background: var(--surface-2); }
+      .rev-arrow svg { width: 20px; height: 20px; }
+      .rev-dots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+      .rev-dot {
+        width: 12px; height: 12px; min-height: 12px; border-radius: 50%;
+        border: 0; background: var(--line); cursor: pointer; padding: 0;
+      }
+      .rev-dot.active { background: var(--yellow); }
       .rev-card {
         background: var(--surface); border: 1px solid var(--line);
         border-radius: var(--radius); padding: 22px 24px;
@@ -468,62 +486,231 @@
           </div>
           <div class="g-summary">
             <div class="g-score">
-              <span class="num">4,8</span>
+              <span class="num">4,9</span>
               <span class="of">de 5</span>
             </div>
             <div>
-              <div class="g-stars" role="img" aria-label="Nota 4,8 de 5 estrelas">★★★★★</div>
-              <p class="g-count">31 avaliações no Google</p>
+              <div class="g-stars" role="img" aria-label="Nota 4,9 de 5 estrelas">★★★★★</div>
+              <p class="g-count">47 avaliações no Google</p>
             </div>
             <div class="g-cta">
               <a class="btn btn-yellow" href="https://share.google/5ayrPYfMU4B3lUCDH" target="_blank" rel="noopener">Avaliar no Google</a>
             </div>
           </div>
-          <div class="rev-grid">
-            <article class="rev-card">
-              <div class="rev-head">
-                <span class="rev-avatar" aria-hidden="true">L</span>
-                <div>
-                  <div class="rev-name">Letícia Campos</div>
-                  <div class="rev-when">há 7 anos</div>
+          <div class="rev-carousel" id="rev-carousel">
+            <div class="rev-viewport">
+              <div class="rev-track" id="rev-track">
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">L</span>
+                      <div class="rev-name">Letícia Campos</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Amo esse lugar, tem bons profissionais e a turma é animada e aberta a receber novos participantes. Os treinos são sempre adaptados para o nível do praticante e sempre tem o professor com pelo menos um estagiário para auxiliar.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">T</span>
+                      <div class="rev-name">Thays Oliveira</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Estive lá pra dois treinos no fim de 2017. Box de Crosfit show, coachs muito bons, atenciosos e competentes. Galera super receptiva com uma vibe mto boa e os treinos foram fera! Amei, Índico e voltarei.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">M</span>
+                      <div class="rev-name">Marcus Vinicius Campos Peres</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Onde o filho chora e a mãe não vê. Equipe de professores excelente, sempre preocupados com a execução do movimento e postura do aluno para diminuir a chance de lesão e a galera que treina tbm é show.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">N</span>
+                      <div class="rev-name">Neliton Ronan</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Estou treinando no Barões há alguns meses e só tenho elogios ao profissionalismo da equipe. Indico a todos que querem entrar em forma.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">P</span>
+                      <div class="rev-name">Pedro Mourão</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Os professores são muito atenciosos. Melhorei muito a minha forma após os treinamentos.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">A</span>
+                      <div class="rev-name">Adriana Lopes</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Melhor lugar pra treinar em juiz de fora. professores altamente qualificados.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">L</span>
+                      <div class="rev-name">Leonardo Camilo</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Experiência excepcional, professores bem treinados e atenciosos, melhor da cidade!!!</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">A</span>
+                      <div class="rev-name">Adriana Silva</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Os melhores coachs do Brasil! Amo treinar lá.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">C</span>
+                      <div class="rev-name">Carolina Zampa</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>O melhor box de Juiz de Fora.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">B</span>
+                      <div class="rev-name">Bruno viagens</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Top demais.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">T</span>
+                      <div class="rev-name">Tamires Gomes</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Melhor box de CrossFit que já treinei! Profissionais incríveis que realmente se importam com cada aluno, adaptando os treinos e te desafiando na medida certa. O ambiente é acolhedor, a energia é contagiante e a comunidade é maravilhosa. Recomendo de olhos fechados!</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">T</span>
+                      <div class="rev-name">thiago elerati</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Ótimo preço. Excelente local de treino. Pessoal muito bacana. Indico a todos que queiram começar nessa atividade.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">L</span>
+                      <div class="rev-name">Luciana Ribeiro</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Fui bem recebida e tive as atividades adaptadas até atingir meu desenvolvimento para acompanhar o grupo do meu horário. Muito atenciosos e compreensível.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">A</span>
+                      <div class="rev-name">Amanda Ferreira</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Mais do que um lugar para treinar, foi aqui que encontrei força, motivação e descobri uma versão de mim que nem imaginava existir. Um lugar que acolhe, transforma e, sem dúvidas, mudou a minha vida. Tenho um carinho enorme por esse lugar!</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">C</span>
+                      <div class="rev-name">Carolina Maurício</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Equipe nota millll!!!!</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">G</span>
+                      <div class="rev-name">Gisele Nunes</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Excelente.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">L</span>
+                      <div class="rev-name">Lilian Gomes</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Excelente.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">A</span>
+                      <div class="rev-name">Adrielli Cristina</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Ótimo preço. Melhor lugar para treinar crossfit.</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">L</span>
+                      <div class="rev-name">Luiz Claudio Silva</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Ótimo preço. Excelente estrutura e staff! Fui muito bem recepcionado pelo time de coaches!</blockquote>
+                  </article>
+                </div>
+                <div class="rev-slide">
+                  <article class="rev-card">
+                    <div class="rev-head">
+                      <span class="rev-avatar" aria-hidden="true">G</span>
+                      <div class="rev-name">Gisele Carvalho</div>
+                    </div>
+                    <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote>Melhor lugar pra treinar!!</blockquote>
+                  </article>
                 </div>
               </div>
-              <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
-              <blockquote>Amo esse lugar, tem bons profissionais e a turma é animada e aberta a receber novos participantes. Os treinos são sempre adaptados para o nível do praticante e sempre tem o professor com pelo menos um estagiário para auxiliar.</blockquote>
-            </article>
-            <article class="rev-card">
-              <div class="rev-head">
-                <span class="rev-avatar" aria-hidden="true">T</span>
-                <div>
-                  <div class="rev-name">Thays Oliveira</div>
-                  <div class="rev-when">há 8 anos</div>
-                </div>
-              </div>
-              <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
-              <blockquote>Estive lá pra dois treinos no fim de 2017. Box de Crosfit show, coachs muito bons, atenciosos e competentes. Galera super receptiva com uma vibe mto boa e os treinos foram fera! Amei, Índico e voltarei.</blockquote>
-            </article>
-            <article class="rev-card">
-              <div class="rev-head">
-                <span class="rev-avatar" aria-hidden="true">A</span>
-                <div>
-                  <div class="rev-name">Adriana Lopes</div>
-                  <div class="rev-when">há 6 anos</div>
-                </div>
-              </div>
-              <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
-              <blockquote>Melhor lugar pra treinar em juiz de fora. professores altamente qualificados</blockquote>
-            </article>
-            <article class="rev-card">
-              <div class="rev-head">
-                <span class="rev-avatar" aria-hidden="true">N</span>
-                <div>
-                  <div class="rev-name">Neliton Ronan</div>
-                  <div class="rev-when">há 5 anos</div>
-                </div>
-              </div>
-              <div class="g-stars small" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
-              <blockquote>Estou treinando no Barões há alguns meses e só tenho elogios ao profissionalismo da equipe. Indico a todos que querem entrar em forma.</blockquote>
-            </article>
+            </div>
+            <div class="rev-controls">
+              <button class="rev-arrow" id="rev-prev" type="button" aria-label="Avaliações anteriores">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="rev-dots" id="rev-dots" aria-label="Páginas de avaliações"></div>
+              <button class="rev-arrow" id="rev-next" type="button" aria-label="Próximas avaliações">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
           </div>
           <p class="rev-note">Já treina ou já treinou na Barões? Sua avaliação no Google ajuda outras pessoas a conhecerem o box.</p>
           <p style="margin-top:14px"><a class="btn btn-yellow" href="https://share.google/5ayrPYfMU4B3lUCDH" target="_blank" rel="noopener">Avaliar no Google</a></p>
@@ -769,6 +956,84 @@
           var url = 'https://wa.me/553230250880?text=' + encodeURIComponent(lines.join('\n'));
           window.open(url, '_blank', 'noopener');
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var carousel = document.getElementById('rev-carousel');
+        var track = document.getElementById('rev-track');
+        if (!carousel || !track) return;
+        var slides = track.children;
+        var dotsWrap = document.getElementById('rev-dots');
+        var prevBtn = document.getElementById('rev-prev');
+        var nextBtn = document.getElementById('rev-next');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var page = 0;
+        var pages = 1;
+        var timer = null;
+
+        function perView() { return window.innerWidth <= 760 ? 1 : 2; }
+
+        function buildDots() {
+          pages = Math.ceil(slides.length / perView());
+          if (page >= pages) page = pages - 1;
+          dotsWrap.innerHTML = '';
+          for (var i = 0; i < pages; i++) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'rev-dot';
+            d.setAttribute('aria-label', 'Ir para a página ' + (i + 1) + ' das avaliações');
+            (function (idx) {
+              d.addEventListener('click', function () { go(idx); restart(); });
+            })(i);
+            dotsWrap.appendChild(d);
+          }
+        }
+
+        function go(p) {
+          page = ((p % pages) + pages) % pages;
+          var target = slides[page * perView()];
+          var offset = target.offsetLeft - track.offsetLeft;
+          track.style.transform = 'translateX(' + (-offset) + 'px)';
+          var dots = dotsWrap.children;
+          for (var i = 0; i < dots.length; i++) {
+            dots[i].classList.toggle('active', i === page);
+          }
+        }
+
+        function stop() {
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+        function start() {
+          if (reduceMotion) return;
+          stop();
+          timer = setInterval(function () { go(page + 1); }, 5000);
+        }
+        function restart() { start(); }
+
+        prevBtn.addEventListener('click', function () { go(page - 1); restart(); });
+        nextBtn.addEventListener('click', function () { go(page + 1); restart(); });
+        carousel.addEventListener('mouseenter', stop);
+        carousel.addEventListener('mouseleave', start);
+
+        var touchX = null;
+        carousel.addEventListener('touchstart', function (e) {
+          touchX = e.changedTouches[0].clientX;
+          stop();
+        }, { passive: true });
+        carousel.addEventListener('touchend', function (e) {
+          if (touchX === null) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 40) go(page + (dx < 0 ? 1 : -1));
+          touchX = null;
+          restart();
+        }, { passive: true });
+
+        window.addEventListener('resize', function () { buildDots(); go(page); });
+
+        buildDots();
+        go(0);
+        start();
       })();
     </script>
   </body>
